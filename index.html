@@ -3,351 +3,1417 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ruoyu Wu - Personal Homepage</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Ruoyu Wu | Personal Homepage</title>
+    <meta name="description" content="Ruoyu Wu's personal academic homepage. M.S. Student in Biomedical Engineering at CityU (Dongguan). Research interests: Generative World Models, Theory of Mind, Embodied AI Safety.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-card: #1c2333;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --accent: #58a6ff;
+            --accent-hover: #79c0ff;
+            --accent-gradient: linear-gradient(135deg, #58a6ff, #bc8cff);
+            --border: #30363d;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --tag-bg: rgba(88, 166, 255, 0.1);
+            --tag-border: rgba(88, 166, 255, 0.3);
+            --success: #3fb950;
+            --warning: #d29922;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f6f8fa;
+            --bg-card: #ffffff;
+            --text-primary: #1f2328;
+            --text-secondary: #656d76;
+            --accent: #0969da;
+            --accent-hover: #0550ae;
+            --accent-gradient: linear-gradient(135deg, #0969da, #8250df);
+            --border: #d0d7de;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            --tag-bg: rgba(9, 105, 218, 0.08);
+            --tag-border: rgba(9, 105, 218, 0.3);
+            --success: #1a7f37;
+            --warning: #9a6700;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            transition: background 0.3s ease, color 0.3s ease;
         }
 
-        .container {
-            max-width: 900px;
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(13, 17, 23, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="light"] nav {
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        .nav-container {
+            max-width: 1100px;
             margin: 0 auto;
-            padding: 40px 20px;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
         }
 
-        .card {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem 4rem;
+            position: relative;
             overflow: hidden;
         }
 
-        .header {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-            color: white;
-            padding: 60px 40px;
-            text-align: center;
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(88, 166, 255, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(188, 140, 255, 0.05) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
         }
 
-        .avatar {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            margin: 0 auto 25px;
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-2%, 2%); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-greeting {
+            font-size: 1.1rem;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .hero-name {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-title {
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+            min-height: 2em;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 620px;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .hero-link:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(88, 166, 255, 0.15);
+        }
+
+        .hero-link.primary {
+            background: var(--accent-gradient);
+            color: #fff;
+            border: none;
+        }
+
+        .hero-link.primary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(88, 166, 255, 0.3);
+        }
+
+        /* Sections */
+        section { padding: 5rem 2rem; }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-header { margin-bottom: 3rem; }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title .icon {
+            font-size: 1.5rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--accent-gradient);
+            border-radius: 2px;
+            margin-top: 1rem;
+        }
+
+        /* Research Interests */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .interest-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .interest-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .interest-card .card-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .interest-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .interest-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* News */
+        .news-section { background: var(--bg-secondary); }
+
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .news-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.2rem 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            align-items: flex-start;
+        }
+
+        .news-item:hover {
+            border-color: var(--accent);
+            transform: translateX(4px);
+        }
+
+        .news-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            white-space: nowrap;
+            min-width: 90px;
+            font-weight: 500;
+        }
+
+        .news-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+
+        .news-badge.new {
+            background: rgba(63, 185, 80, 0.15);
+            color: var(--success);
+        }
+
+        .news-badge.pub {
+            background: rgba(210, 153, 34, 0.15);
+            color: var(--warning);
+        }
+
+        .news-content {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .news-content a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .news-content a:hover { text-decoration: underline; }
+
+        /* Education */
+        .edu-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        .edu-card:hover {
+            border-color: var(--accent);
+            box-shadow: var(--shadow);
+        }
+
+        .edu-logo {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 60px;
-            font-weight: 700;
-            color: white;
-            border: 4px solid rgba(255,255,255,0.3);
+            font-size: 1.8rem;
+            flex-shrink: 0;
+            background: var(--tag-bg);
+            border: 1px solid var(--tag-border);
         }
 
-        h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 10px;
+        .edu-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
         }
 
-        .subtitle {
-            font-size: 1.1rem;
-            opacity: 0.9;
-            margin-bottom: 20px;
+        .edu-info .degree {
+            color: var(--accent);
+            font-weight: 500;
+            font-size: 0.95rem;
         }
 
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
+        .edu-info .period {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-family: 'JetBrains Mono', monospace;
         }
 
-        .contact-links a {
-            color: white;
-            text-decoration: none;
-            padding: 10px 20px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 30px;
-            transition: all 0.3s ease;
+        .edu-info .details {
+            color: var(--text-secondary);
             font-size: 0.9rem;
+            margin-top: 0.5rem;
         }
 
-        .contact-links a:hover {
-            background: rgba(255,255,255,0.2);
-            transform: translateY(-2px);
-        }
-
-        .content {
-            padding: 40px;
-        }
-
-        .section {
-            margin-bottom: 35px;
-        }
-
-        .section:last-child {
-            margin-bottom: 0;
-        }
-
-        .section-title {
-            font-size: 1.4rem;
-            font-weight: 600;
-            color: #1a1a2e;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 3px solid #667eea;
-            display: inline-block;
-        }
-
-        .research-interests {
+        .edu-tags {
             display: flex;
-            gap: 12px;
+            gap: 0.5rem;
             flex-wrap: wrap;
+            margin-top: 0.75rem;
         }
 
         .tag {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 8px 18px;
-            border-radius: 25px;
-            font-size: 0.9rem;
+            display: inline-block;
+            padding: 3px 10px;
+            background: var(--tag-bg);
+            border: 1px solid var(--tag-border);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: var(--accent);
             font-weight: 500;
         }
 
-        .education-item {
-            background: #f8f9fa;
-            padding: 20px;
+        /* Publications */
+        .pub-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
             border-radius: 12px;
-            margin-bottom: 15px;
-            border-left: 4px solid #667eea;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
         }
 
-        .education-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .edu-title {
-            font-weight: 600;
-            color: #1a1a2e;
-            font-size: 1.1rem;
-        }
-
-        .edu-degree {
-            color: #666;
-            margin-top: 5px;
-        }
-
-        .edu-date {
-            color: #888;
-            font-size: 0.9rem;
-            margin-top: 5px;
-        }
-
-        .publication-item {
-            padding: 15px 0;
-            border-bottom: 1px solid #eee;
-        }
-
-        .publication-item:last-child {
-            border-bottom: none;
-        }
-
-        .pub-title {
-            font-weight: 500;
-            color: #333;
+        .pub-card:hover {
+            border-color: var(--accent);
+            box-shadow: var(--shadow);
         }
 
         .pub-venue {
-            color: #667eea;
-            font-size: 0.9rem;
-            margin-top: 5px;
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
         }
 
-        .resume-btn {
+        .pub-venue.top {
+            background: rgba(63, 185, 80, 0.15);
+            color: var(--success);
+        }
+
+        .pub-venue.review {
+            background: rgba(210, 153, 34, 0.15);
+            color: var(--warning);
+        }
+
+        .pub-venue.preprint {
+            background: rgba(88, 166, 255, 0.15);
+            color: var(--accent);
+        }
+
+        .pub-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+
+        .pub-title a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .pub-title a:hover { color: var(--accent); }
+
+        .pub-authors {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .pub-authors .me {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .pub-links {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .pub-link {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 15px 30px;
-            border-radius: 30px;
+            gap: 0.4rem;
+            padding: 4px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-secondary);
             text-decoration: none;
-            font-weight: 600;
+            font-size: 0.8rem;
             transition: all 0.3s ease;
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
         }
 
-        .resume-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        .pub-link:hover {
+            color: var(--accent);
+            border-color: var(--accent);
         }
 
-        .resume-btn svg {
-            width: 20px;
-            height: 20px;
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
         }
 
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2.5rem;
+        }
+
+        .timeline-item:last-child { padding-bottom: 0; }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--bg-primary);
+            transform: translateX(-5px);
+        }
+
+        .timeline-item.active::before {
+            box-shadow: 0 0 0 4px rgba(88, 166, 255, 0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 4px rgba(88, 166, 255, 0.2); }
+            50% { box-shadow: 0 0 0 8px rgba(88, 166, 255, 0.1); }
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .timeline-period {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        .timeline-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .timeline-desc ul {
+            padding-left: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .timeline-desc li { margin-bottom: 0.3rem; }
+
+        /* Hackathons */
+        .hackathon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .hackathon-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .hackathon-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .hackathon-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .hackathon-meta {
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 0.5rem;
+        }
+
+        .hackathon-card p {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        /* Skills */
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
         }
 
         .skill-category {
-            background: #f8f9fa;
-            padding: 15px 20px;
-            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
         }
 
-        .skill-label {
-            font-weight: 600;
-            color: #1a1a2e;
-            font-size: 0.9rem;
-            margin-bottom: 8px;
+        .skill-category:hover { border-color: var(--accent); }
+
+        .skill-category h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
-        .skill-items {
-            color: #666;
-            font-size: 0.9rem;
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
         }
 
-        .footer {
+        .skill-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 5px 12px;
+            background: var(--tag-bg);
+            border: 1px solid var(--tag-border);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 8px rgba(88, 166, 255, 0.15);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border);
             text-align: center;
-            padding: 30px;
-            background: #f8f9fa;
-            color: #888;
-            font-size: 0.9rem;
         }
 
-        @media (max-width: 600px) {
-            .header {
-                padding: 40px 20px;
-            }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
 
-            h1 {
-                font-size: 2rem;
-            }
+        .footer-links a {
+            color: var(--text-secondary);
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
 
-            .content {
-                padding: 25px;
-            }
+        .footer-links a:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
 
-            .contact-links {
+        .footer-text {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: var(--bg-secondary);
                 flex-direction: column;
-                align-items: center;
+                padding: 1rem 2rem;
+                gap: 1rem;
+                border-bottom: 1px solid var(--border);
             }
+
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .about-grid { grid-template-columns: 1fr; }
+            .edu-card { flex-direction: column; gap: 1rem; }
+            .timeline-header { flex-direction: column; }
+            .hackathon-grid { grid-template-columns: 1fr; }
+            .hero-links { flex-direction: column; }
+            .hero-link { justify-content: center; }
+        }
+
+        /* Typing cursor */
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background: var(--accent);
+            margin-left: 2px;
+            animation: blink 1s infinite;
+            vertical-align: text-bottom;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Status indicator */
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 4px 12px;
+            background: rgba(63, 185, 80, 0.1);
+            border: 1px solid rgba(63, 185, 80, 0.3);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--success);
+            margin-bottom: 1rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Awards section */
+        .awards-section { background: var(--bg-secondary); }
+
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .award-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .award-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .award-icon { font-size: 1.5rem; flex-shrink: 0; }
+
+        .award-info h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .award-info p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="card">
-            <div class="header">
-                <div class="avatar">RW</div>
-                <h1>Ruoyu Wu</h1>
-                <p class="subtitle">M.S. Student in Biomedical Engineering</p>
-                <p class="subtitle" style="font-size: 0.95rem; opacity: 0.8;">City University of Hong Kong (Dongguan)</p>
-                <div class="contact-links">
-                    <a href="mailto:72520100@cityu-dg.edu.cn">📧 Email</a>
-                    <a href="https://github.com/GrinchWu" target="_blank">💻 GitHub</a>
-                    <a href="tel:+8618801371435">📱 +86 188-0137-1435</a>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <span class="nav-logo">RW</span>
+            <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">Research</a></li>
+                <li><a href="#news">News</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#hackathons">Hackathons</a></li>
+                <li>
+                    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+                        <i class="fas fa-moon" id="themeIcon"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="status">
+                <span class="status-dot"></span>
+                M.S. Student @ CityU (Dongguan) · Visiting @ CAS
+            </div>
+            <p class="hero-greeting">👋 Hi there, I'm</p>
+            <h1 class="hero-name">Ruoyu Wu</h1>
+            <p class="hero-title" id="typingText"></p>
+            <p class="hero-desc">
+                I am a M.S. student in Biomedical Engineering at 
+                <strong style="color: var(--text-primary);">City University of Hong Kong (Dongguan)</strong>, 
+                and a visiting student at the Brain-inspired Cognitive Intelligence Lab, 
+                <strong style="color: var(--text-primary);">Institute of Automation, Chinese Academy of Sciences</strong>. 
+                My research focuses on generative world models, theory of mind, embodied AI safety, and medical image analysis.
+            </p>
+            <div class="hero-links">
+                <a href="mailto:72520100@cityu-dg.edu.cn" class="hero-link primary">
+                    <i class="fas fa-envelope"></i> Email
+                </a>
+                <a href="https://github.com/GrinchWu" class="hero-link" target="_blank">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="ruoyu_wu_resume_en.pdf" class="hero-link" target="_blank">
+                    <i class="fas fa-file-pdf"></i> CV
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Interests -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title"><span class="icon">🔬</span> Research Interests</h2>
+                <p class="section-subtitle">Exploring the frontiers of AI safety and cognition</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="about-grid">
+                <div class="interest-card fade-in">
+                    <div class="card-icon">🌍</div>
+                    <h3>Generative World Models</h3>
+                    <p>Building generative models that learn to simulate and predict environment dynamics, 
+                       enabling agents to plan and reason about future states in complex scenarios.</p>
+                </div>
+                <div class="interest-card fade-in">
+                    <div class="card-icon">🧠</div>
+                    <h3>Theory of Mind</h3>
+                    <p>Investigating computational models of Theory of Mind for AI systems, 
+                       enabling agents to understand and predict the mental states, intentions, and behaviors of others.</p>
+                </div>
+                <div class="interest-card fade-in">
+                    <div class="card-icon">🛡️</div>
+                    <h3>Embodied AI Safety</h3>
+                    <p>Developing safety mechanisms for embodied LLM agents operating in physical environments, 
+                       including risk assessment, safe planning, and hazard mitigation.</p>
+                </div>
+                <div class="interest-card fade-in">
+                    <div class="card-icon">🏥</div>
+                    <h3>Medical Image Analysis</h3>
+                    <p>Designing efficient neural architectures for 3D medical image segmentation, 
+                       with focus on lightweight models suitable for point-of-care deployment.</p>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <div class="content">
-                <div class="section">
-                    <h2 class="section-title">Research Interests</h2>
-                    <div class="research-interests">
-                        <span class="tag">Generative World Models</span>
+    <!-- News -->
+    <section id="news" class="news-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title"><span class="icon">📢</span> News</h2>
+                <p class="section-subtitle">Latest updates and announcements</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="news-list">
+                <div class="news-item fade-in">
+                    <span class="news-date">2026.03</span>
+                    <div class="news-content">
+                        <span class="news-badge pub">PUB</span>
+                        Contributed to <a href="https://github.com/Beijing-AISI/ForesightSafety-Bench" target="_blank">ForesightSafety-Bench</a> Embodied-AI-Safety module 🛡️
+                    </div>
+                </div>
+                <div class="news-item fade-in">
+                    <span class="news-date">2026.01</span>
+                    <div class="news-content">
+                        <span class="news-badge review">REVIEW</span>
+                        <strong>SafeMind</strong> submitted to <strong>ACL 2026</strong> (co-first author) 📝
+                    </div>
+                </div>
+                <div class="news-item fade-in">
+                    <span class="news-date">2025.12</span>
+                    <div class="news-content">
+                        <span class="news-badge new">HACK</span>
+                        Won prizes at IntuitionX & X-City Hackathons 🏆
+                    </div>
+                </div>
+                <div class="news-item fade-in">
+                    <span class="news-date">2025.11</span>
+                    <div class="news-content">
+                        <span class="news-badge new">HACK</span>
+                        Third Prize at XbotPark Innovation Hackathon (Software Track) 🥉
+                    </div>
+                </div>
+                <div class="news-item fade-in">
+                    <span class="news-date">2025.09</span>
+                    <div class="news-content">
+                        <span class="news-badge new">NEW</span>
+                        Started M.S. at <strong>City University of Hong Kong (Dongguan)</strong> 🎓
+                    </div>
+                </div>
+                <div class="news-item fade-in">
+                    <span class="news-date">2023</span>
+                    <div class="news-content">
+                        <span class="news-badge pub">PUB</span>
+                        <strong>CoalUMLP</strong> published at <strong>PRICAI 2023</strong> (CCF-C) 📄
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title"><span class="icon">🎓</span> Education</h2>
+                <p class="section-subtitle">Academic background and qualifications</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="edu-card fade-in">
+                <div class="edu-logo">🏛️</div>
+                <div class="edu-info">
+                    <h3>City University of Hong Kong (Dongguan)</h3>
+                    <p class="degree">M.S. in Biomedical Engineering</p>
+                    <p class="period">Sep 2025 – Jun 2027</p>
+                    <p class="details">GPA: 3.8/4.3 · Dongguan, China</p>
+                    <p class="details">Visiting Student, Brain-inspired Cognitive Intelligence Lab, Institute of Automation, Chinese Academy of Sciences</p>
+                    <div class="edu-tags">
+                        <span class="tag">World Models</span>
                         <span class="tag">Theory of Mind</span>
-                        <span class="tag">Embodied AI Safety</span>
-                        <span class="tag">Medical Image Analysis</span>
                     </div>
                 </div>
-
-                <div class="section">
-                    <h2 class="section-title">Education</h2>
-                    <div class="education-item">
-                        <div class="edu-title">City University of Hong Kong (Dongguan)</div>
-                        <div class="edu-degree">M.S. in Biomedical Engineering (GPA: 3.8/4.3)</div>
-                        <div class="edu-date">Sep 2025 – Jun 2027 | Dongguan, China</div>
-                        <div style="margin-top: 10px; color: #666; font-size: 0.9rem;">
-                            Visiting Student, Brain-inspired Cognitive Intelligence Lab, Institute of Automation, Chinese Academy of Sciences
-                        </div>
-                    </div>
-                    <div class="education-item">
-                        <div class="edu-title">China University of Mining and Technology, Beijing</div>
-                        <div class="edu-degree">B.S. in Information and Computing Science (GPA: 82/100)</div>
-                        <div class="edu-date">Sep 2020 – Jun 2024 | Beijing, China</div>
-                    </div>
+            </div>
+            <div class="edu-card fade-in">
+                <div class="edu-logo">🏛️</div>
+                <div class="edu-info">
+                    <h3>China University of Mining and Technology, Beijing</h3>
+                    <p class="degree">B.S. in Information and Computing Science</p>
+                    <p class="period">Sep 2020 – Jun 2024</p>
+                    <p class="details">GPA: 82/100 · Beijing, China</p>
                 </div>
+            </div>
+        </div>
+    </section>
 
-                <div class="section">
-                    <h2 class="section-title">Selected Publications</h2>
-                    <div class="publication-item">
-                        <div class="pub-title">ForesightSafety Bench: A Frontier Risk Evaluation and Governance Framework towards Safe AI</div>
-                        <div class="pub-venue">arXiv preprint arXiv:2602.14135</div>
-                    </div>
-                    <div class="publication-item">
-                        <div class="pub-title">SafeMind: Benchmarking and Mitigating Safety Risks in Embodied LLM Agents</div>
-                        <div class="pub-venue">Under review at ACL 2026 (co-first author)</div>
-                    </div>
-                    <div class="publication-item">
-                        <div class="pub-title">CoalUMLP: Slice and Dice! A Fast, MLP-Like 3D Medical Image Segmentation Network</div>
-                        <div class="pub-venue">PRICAI 2023 (CCF-C), Springer Nature Singapore</div>
-                    </div>
-                </div>
+    <!-- Publications -->
+    <section id="publications" class="news-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title"><span class="icon">📄</span> Publications</h2>
+                <p class="section-subtitle">Selected research papers (* denotes equal contribution)</p>
+                <div class="section-divider"></div>
+            </div>
 
-                <div class="section">
-                    <h2 class="section-title">Skills</h2>
-                    <div class="skills-grid">
-                        <div class="skill-category">
-                            <div class="skill-label">Programming</div>
-                            <div class="skill-items">Python, MATLAB, C/C++, Java, R</div>
-                        </div>
-                        <div class="skill-category">
-                            <div class="skill-label">Frameworks</div>
-                            <div class="skill-items">PyTorch</div>
-                        </div>
-                        <div class="skill-category">
-                            <div class="skill-label">Tools</div>
-                            <div class="skill-items">Git, LaTeX, VS Code</div>
-                        </div>
-                        <div class="skill-category">
-                            <div class="skill-label">Languages</div>
-                            <div class="skill-items">IELTS 6.5, CET-4 (602), CET-6 (588)</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="section" style="text-align: center;">
-                    <h2 class="section-title">Resume</h2>
-                    <p style="color: #666; margin-bottom: 20px;">Download my full CV for more details about my research and experience.</p>
-                    <a href="ruoyu_wu_resume_en.pdf" class="resume-btn" target="_blank">
-                        <svg fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/>
-                        </svg>
-                        Download CV (PDF)
+            <div class="pub-card fade-in">
+                <span class="pub-venue preprint">arXiv Preprint</span>
+                <h3 class="pub-title">
+                    <a href="https://arxiv.org/abs/2602.14135" target="_blank">
+                        ForesightSafety Bench: A Frontier Risk Evaluation and Governance Framework towards Safe AI
+                    </a>
+                </h3>
+                <p class="pub-authors">
+                    Tong, H., Zhao, F., Feng, L., <span class="me">Wu, R.</span>, Chen, R., Jia, L., ... &amp; Zeng, Y.
+                </p>
+                <div class="pub-links">
+                    <a href="https://arxiv.org/abs/2602.14135" class="pub-link" target="_blank">
+                        <i class="fas fa-file-pdf"></i> Paper
+                    </a>
+                    <a href="https://github.com/Beijing-AISI/ForesightSafety-Bench" class="pub-link" target="_blank">
+                        <i class="fab fa-github"></i> Code
                     </a>
                 </div>
             </div>
 
-            <div class="footer">
-                © 2026 Ruoyu Wu. All rights reserved.
+            <div class="pub-card fade-in">
+                <span class="pub-venue review">Under Review · ACL 2026</span>
+                <h3 class="pub-title">
+                    SafeMind: Benchmarking and Mitigating Safety Risks in Embodied LLM Agents
+                </h3>
+                <p class="pub-authors">
+                    Chen R*, Sun Y*, <span class="me">Wu R*</span>, Wang J, et al. (co-first author)
+                </p>
+                <div class="pub-links">
+                    <a href="#" class="pub-link">
+                        <i class="fas fa-clock"></i> Coming Soon
+                    </a>
+                </div>
+            </div>
+
+            <div class="pub-card fade-in">
+                <span class="pub-venue top">PRICAI 2023 · CCF-C</span>
+                <h3 class="pub-title">
+                    CoalUMLP: Slice and Dice! A Fast, MLP-Like 3D Medical Image Segmentation Network
+                </h3>
+                <p class="pub-authors">
+                    <span class="me">Wu, Ruoyu</span>, et al. · Springer Nature Singapore
+                </p>
+                <div class="pub-links">
+                    <a href="#" class="pub-link" target="_blank">
+                        <i class="fas fa-file-pdf"></i> Paper
+                    </a>
+                </div>
             </div>
         </div>
-    </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title"><span class="icon">💼</span> Research Experience</h2>
+                <p class="section-subtitle">Research projects and contributions</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item active fade-in">
+                    <div class="timeline-header">
+                        <h3 class="timeline-title">Embodied-AI-Safety (ForesightSafety-Bench)</h3>
+                        <span class="timeline-period">Dec 2025 – Mar 2026</span>
+                    </div>
+                    <p class="timeline-subtitle">Core Contributor</p>
+                    <div class="timeline-desc">
+                        <ul>
+                            <li>Contributed to the Embodied-AI-Safety module, focusing on reproducible frontier-risk evaluation workflows for embodied agents</li>
+                            <li>Implemented benchmark execution/evaluation scripts, improved experimental stability, and standardized result logging</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item active fade-in">
+                    <div class="timeline-header">
+                        <h3 class="timeline-title">SafeMind: Safety Risks in Embodied Agents</h3>
+                        <span class="timeline-period">Nov 2025 – Jan 2026</span>
+                    </div>
+                    <p class="timeline-subtitle">Project Member</p>
+                    <div class="timeline-desc">
+                        <ul>
+                            <li>Conducted long-horizon planning and safety evaluation of LLM-driven embodied agents in OmniGibson</li>
+                            <li>Improved baselines (LLM_Planner, MLDT, ProgPrompt, ReAct) for loop failures and weak safety awareness</li>
+                            <li>Implemented process-level timeout circuit breakers and hazardous-step statistics for fine-grained safety analysis</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item active fade-in">
+                    <div class="timeline-header">
+                        <h3 class="timeline-title">High-Dimensional Semantic Navigation World Model</h3>
+                        <span class="timeline-period">Aug 2025 – Present</span>
+                    </div>
+                    <p class="timeline-subtitle">Independent Researcher</p>
+                    <div class="timeline-desc">
+                        <ul>
+                            <li>Proposed a Representation Autoencoder from pretrained multimodal models, replacing traditional VAE latent spaces</li>
+                            <li>Designed high-dimensional latent encoding-decoding pipeline (768×16×16), increasing information capacity by 63%</li>
+                            <li>Built a CLIP-prompted navigation framework; improved ATE by 15–20% and RPE by 10–15%</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-header">
+                        <h3 class="timeline-title">Neurocomputational Models of Cross-Species Decision-Making</h3>
+                        <span class="timeline-period">Mar 2025 – Present</span>
+                    </div>
+                    <p class="timeline-subtitle">Project Member</p>
+                    <div class="timeline-desc">
+                        <ul>
+                            <li>Built end-to-end LoPS analysis pipeline: preprocessing, feature extraction, strategy serialization, grammar induction</li>
+                            <li>Benchmarked A2C/DQN/PPO/MuZero via LoPS complexity and strategy blocks</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-header">
+                        <h3 class="timeline-title">CoalUMLP: Vision MLP-Based Medical Image Segmentation</h3>
+                        <span class="timeline-period">Jan 2023 – May 2023</span>
+                    </div>
+                    <p class="timeline-subtitle">Project Lead · Published at PRICAI 2023</p>
+                    <div class="timeline-desc">
+                        <ul>
+                            <li>Designed CoalUMLP: 32.8% fewer parameters and 48.5% lower computational complexity than UNETR</li>
+                            <li>Achieved Dice 0.906 (whole tumor) and Dice 0.967 (spleen); outperformed Transformer-based baselines</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hackathons -->
+    <section id="hackathons" class="awards-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title"><span class="icon">🚀</span> Hackathons</h2>
+                <p class="section-subtitle">Building innovative solutions under time pressure</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="hackathon-grid">
+                <div class="hackathon-card fade-in">
+                    <h3>🎯 FollowMe – Multimodal Operation Assistant</h3>
+                    <p class="hackathon-meta">IntuitionX New Year Hackathon · Dec 2025</p>
+                    <p>Elderly-oriented operation guidance system with Qwen2.5-VL, CosyVoice, SimToM+BDI intent understanding, and dynamic replanning.</p>
+                </div>
+                <div class="hackathon-card fade-in">
+                    <h3>👓 AI Glasses for Hearing Impairment</h3>
+                    <p class="hackathon-meta">X-City Hackathon · Dec 2025</p>
+                    <p>Real-time audio-visual assistance system with YOLOv5+EZ-VSL speaker localization, FunASR transcription, and SimToM emotion analysis.</p>
+                </div>
+                <div class="hackathon-card fade-in">
+                    <h3>🏅 Intelligent Child-Activity Monitoring</h3>
+                    <p class="hackathon-meta">XbotPark Innovation Hackathon · Nov 2025 · Third Prize</p>
+                    <p>Hybrid architecture combining lightweight visual model prior with multimodal LLM reasoning for child safety monitoring.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title"><span class="icon">⚡</span> Skills</h2>
+                <p class="section-subtitle">Technical skills and tools</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category fade-in">
+                    <h3><i class="fas fa-code" style="color: var(--accent);"></i> Programming</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">MATLAB</span>
+                        <span class="skill-tag">C/C++</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">R</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3><i class="fas fa-brain" style="color: var(--accent);"></i> Frameworks</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">PyTorch</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3><i class="fas fa-tools" style="color: var(--accent);"></i> Tools</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">LaTeX</span>
+                        <span class="skill-tag">VS Code</span>
+                        <span class="skill-tag">PyCharm</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3><i class="fas fa-language" style="color: var(--accent);"></i> Languages</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">IELTS 6.5</span>
+                        <span class="skill-tag">CET-4 (602)</span>
+                        <span class="skill-tag">CET-6 (588)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="mailto:72520100@cityu-dg.edu.cn" title="Email"><i class="fas fa-envelope"></i></a>
+                <a href="https://github.com/GrinchWu" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+            <p class="footer-text">
+                © 2026 Ruoyu Wu · Built with ❤️
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme toggle
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('themeIcon');
+            if (body.getAttribute('data-theme') === 'light') {
+                body.removeAttribute('data-theme');
+                icon.className = 'fas fa-moon';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.setAttribute('data-theme', 'light');
+                icon.className = 'fas fa-sun';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            document.body.setAttribute('data-theme', 'light');
+            document.getElementById('themeIcon').className = 'fas fa-sun';
+        }
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // Typing animation
+        const titles = [
+            'World Model Researcher 🌍',
+            'Embodied AI Safety 🛡️',
+            'Theory of Mind Explorer 🧠',
+            'Medical Image Analysis 🏥'
+        ];
+        let titleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById('typingText');
+
+        function typeText() {
+            const currentTitle = titles[titleIndex];
+            
+            if (isDeleting) {
+                typingElement.innerHTML = currentTitle.substring(0, charIndex - 1) + '<span class="typing-cursor"></span>';
+                charIndex--;
+            } else {
+                typingElement.innerHTML = currentTitle.substring(0, charIndex + 1) + '<span class="typing-cursor"></span>';
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 30 : 60;
+
+            if (!isDeleting && charIndex === currentTitle.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                titleIndex = (titleIndex + 1) % titles.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(typeText, typeSpeed);
+        }
+
+        typeText();
+
+        // Intersection Observer for fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
 </body>
 </html>
